@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE3EC">
+<meta name="description" content="Servicios de uñas a domicilio en Salta: esmaltado semipermanente, kapping y esculpidas en polygel. Sacá tu turno online.">
+<meta property="og:title" content="Qué Cute Salta · Uñas a domicilio">
+<meta property="og:description" content="Belleza en tus manos. Sacá tu turno online.">
+<title>Qué Cute Salta · Uñas a domicilio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💅</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__in">
+    <!-- ✏️ Si tenés logo en imagen: reemplazá el texto por <img src="logo.png" alt="Qué Cute" height="36"> -->
+    <a href="#inicio" class="logo script">Qué Cute ♡</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria" id="navGaleria" hidden>Trabajos</a>
+      <a href="#como">Cómo funciona</a>
+    </nav>
+    <a href="#turnos" class="btn btn--sm">Sacar turno</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero container">
+    <div class="hero__text">
+      <p class="eyebrow">Servicios de</p>
+      <h1 class="script">Uñas</h1>
+      <p class="pill">📍 A domicilio · <span id="ciudad">Salta</span></p>
+      <p class="lead">Belleza en tus manos. Elegí tu servicio, tu día y tu horario, y yo voy hasta tu casa.</p>
+      <div class="hero__cta">
+        <a href="#turnos" class="btn">Reservar mi turno</a>
+        <a href="#servicios" class="btn btn--ghost">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="blob"><span>💅</span></div>
+      <span class="float f1">♡</span><span class="float f2">✦</span><span class="float f3">♡</span>
+      <div class="next" id="next" hidden></div>
+    </div>
+  </section>
+
+  <section id="servicios" class="section container">
+    <h2 class="script">Servicios</h2>
+    <div class="grid" id="serviciosGrid"></div>
+  </section>
+
+  <section id="como" class="section container">
+    <h2 class="script">Cómo funciona</h2>
+    <ol class="steps">
+      <li><b>1</b><h3>Elegí</h3><p>Servicio, día y horario en menos de un minuto.</p></li>
+      <li><b>2</b><h3>Enviá tu pedido</h3><p>Se abre WhatsApp con todo el detalle ya escrito.</p></li>
+      <li><b>3</b><h3>Te confirmo</h3><p>Respondo por WhatsApp y voy a tu domicilio.</p></li>
+    </ol>
+  </section>
+
+  <!-- Se muestra sola cuando cargás fotos en config.js -->
+  <section id="galeria" class="section container" hidden>
+    <h2 class="script">Mis trabajos</h2>
+    <div class="gallery" id="galeriaGrid"></div>
+  </section>
+
+  <section id="turnos" class="section container">
+    <h2 class="script">Sacá tu turno</h2>
+    <div class="booking">
+      <form class="card" id="form" novalidate>
+        <fieldset class="step"><legend><b>1</b> Elegí el servicio</legend><div class="options" id="optServ"></div></fieldset>
+        <fieldset class="step"><legend><b>2</b> Elegí el día</legend><div class="cal" id="cal"></div></fieldset>
+        <fieldset class="step"><legend><b>3</b> Elegí el horario</legend><div class="slots" id="slots"><p class="hint">Primero elegí un día 💕</p></div></fieldset>
+        <fieldset class="step"><legend><b>4</b> Tus datos</legend>
+          <div class="fields">
+            <label>Nombre y apellido<input id="nombre" autocomplete="name" required><small class="err"></small></label>
+            <label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="387 123 4567" required><small class="err"></small></label>
+            <label class="full">Dirección donde te atiendo<input id="dir" autocomplete="street-address" placeholder="Calle, número, barrio" required><small class="err"></small></label>
+            <label class="full">Notas (opcional)<textarea id="obs" rows="2" placeholder="Diseño, colores, referencias..."></textarea></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="card summary" aria-live="polite">
+        <h3 class="script">Tu turno</h3>
+        <dl>
+          <div><dt>Servicio</dt><dd id="rServ">—</dd></div>
+          <div><dt>Día</dt><dd id="rDia">—</dd></div>
+          <div><dt>Hora</dt><dd id="rHora">—</dd></div>
+          <div class="total"><dt>Total</dt><dd id="rPrecio">—</dd></div>
+        </dl>
+        <button class="btn btn--block" id="btnConfirmar" type="button" disabled>💬 Confirmar por WhatsApp</button>
+        <p class="ok" id="ok" hidden>¡Listo! Se abrió WhatsApp con tu pedido. Quedás confirmada cuando te responda ✨</p>
+        <p class="hint">El turno se confirma cuando recibas mi respuesta.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="script">Belleza en tus manos</span>
+  <p><a id="lnkIg" target="_blank" rel="noopener"></a> · <a id="lnkWa" target="_blank" rel="noopener"></a></p>
+  <small>© <span id="anio"></span> Qué Cute Salta · Hecho con 💕</small>
+</footer>
+
+<div class="bar" id="bar">
+  <div><small>Tu turno</small><b id="barTxt">Elegí un servicio</b></div>
+  <button class="btn btn--sm" id="barBtn" type="button">Continuar</button>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
